@@ -23,3 +23,7 @@ Complete M0 repository publication and CI once GitHub sign-in is restored. Then 
 - Added three PostgreSQL integration tests and a GitHub Actions PostgreSQL service job. These require actual database execution before M1 can be marked complete.
 - Added loopback-only Compose PostgreSQL service and analytical SQL.
 - No remote commits/PRs or deployment yet. Continue publication after sign-in; do not treat written integration tests as passed.
+
+## 2026-12-09 — Publication
+
+Public repository created and 31 files uploaded in PR #1. Initial head 245e201e895ba19833db7be5aae252038b57dffe. Local suite: 14 passed, 3 database tests skipped; awaiting GitHub PostgreSQL service execution. Fixed migration path before publishing.

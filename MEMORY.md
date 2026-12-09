@@ -16,3 +16,5 @@ Updated 2026-12-04.
 2026-12-07 update: GitHub still signed out; repository search empty. Local PostgreSQL importer/schema, 3 integration tests, CI service job, Compose, and SQL analytics added. M1 remains unverified until PostgreSQL tests execute. GitHub sign-in tab kept open for user. No remote publication yet.
 
 2026-12-09: Public repository created at https://github.com/jabrielabdillle/sentinel-analytics. Initial commit 46ef69518118dc982202e07199e0d009cc274250. Preparing first PR; fixed database migration path before publication.
+
+Publication: PR #1 https://github.com/jabrielabdillle/sentinel-analytics/pull/1, head 245e201e895ba19833db7be5aae252038b57dffe. CI pending at this update.
