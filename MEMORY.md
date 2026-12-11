@@ -1,20 +1,15 @@
 # Project memory
 
-Updated 2026-12-04.
+Updated 2026-12-11. Public repository: https://github.com/jabrielabdillle/sentinel-analytics.
+User authorizes public publication, milestone PRs and merges after checks, and free hosting only.
 
-- User approved the Sentinel Analytics plan and asks for the same milestone/commit/PR/merge workflow as prior portfolio projects.
-- Intended repo: jabrielabdillle/sentinel-analytics, public. Not yet created: Chrome is signed out; user was asked to sign in. Connector has Git object/PR operations but no repository-creation tool.
-- Local root: /Users/j/Documents/ChatGPT/resume/sentinel-analytics.
-- Full scope and gates: PLAN.md. Local M0 foundation, generator, validation and financial policy core implemented; remote milestone pending sign-in.
-- Python 3.12 exists. Docker and gh executables were not found. PostgreSQL integration must run in CI or after Docker becomes available; do not claim it ran locally.
-- Selected adapted GPL-3.0 Handbook simulator at 81cf7d1714bb7b2f5b496407d9055d91dc68dc25. Full license and attribution preserved; no upstream raw dataset redistributed. 170,686 rows generated, 170,683 accepted, three zero amounts quarantined. Monetary unit SMU.
-- All public deployment is a static snapshot/replay; actual database/API services run separately. No paid services.
-- No model metrics, realized financial benefits, or public demo exist yet.
-- 14 tests pass using .venv/bin/python -m pytest -q. Python environment isolated with requirements.lock. Six upstream pandas deprecation warnings, no failures. See docs/VALIDATION.md.
-- Next: after GitHub sign-in create initialized public repo, publish foundation branch/PR, verify CI and merge. Then implement PostgreSQL M1 integration. Do not pretend local directory already has Git commits.
+PR #1 foundation and PostgreSQL ingestion merged at d8816d96eb24a24c544f99815598eeba82e34831; real PostgreSQL tests passed in Actions.
+PR #2 chronological model comparison merged at 3659b694fc1bab293ed297fb83242cb4402c94e6 after successful checks.
+170,686 synthetic records generated; 170,683 accepted. XGBoost selected using validation AP; test AP 0.255938. See reports/benchmark.json and docs/MODEL_CARD.md.
 
-2026-12-07 update: GitHub still signed out; repository search empty. Local PostgreSQL importer/schema, 3 integration tests, CI service job, Compose, and SQL analytics added. M1 remains unverified until PostgreSQL tests execute. GitHub sign-in tab kept open for user. No remote publication yet.
+Backend API, audit cases, replay, Compose and optional Airflow DAG prepared next. Docker is unavailable locally; PostgreSQL tests run in GitHub Actions. Airflow reference is not runtime validated.
+Dashboard local Playwright suite passed all five tests, including responsive layouts. Screenshots inspected. Dashboard not yet published; GitHub Pages is still outstanding.
+Use Taste/Emil design instructions; actual skills restored under /private/tmp/sentinel-skills. Do not claim all design gates passed.
 
-2026-12-09: Public repository created at https://github.com/jabrielabdillle/sentinel-analytics. Initial commit 46ef69518118dc982202e07199e0d009cc274250. Preparing first PR; fixed database migration path before publication.
-
-Publication: PR #1 https://github.com/jabrielabdillle/sentinel-analytics/pull/1, head 245e201e895ba19833db7be5aae252038b57dffe. CI pending at this update.
+Local directory has no Git checkout; publish via GitHub Git object connector. Python .venv, Node /private/tmp/node-v22.14.0-darwin-arm64/bin. XGBoost on macOS needs sklearn/.dylibs in DYLD_LIBRARY_PATH.
+Complete remaining PLAN.md gates and documentation; do not label synthetic financial gains as observed savings. Never upload data/raw, artifacts, credentials or node_modules.

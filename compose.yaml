@@ -14,5 +14,16 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+  api:
+    build: .
+    profiles: ['api']
+    ports: ['127.0.0.1:8000:8000']
+    environment:
+      DATABASE_URL: postgresql://sentinel:${POSTGRES_PASSWORD}@postgres:5432/sentinel
+    volumes:
+      - ./artifacts:/app/artifacts
+    depends_on:
+      postgres:
+        condition: service_healthy
 volumes:
   sentinel_pg:

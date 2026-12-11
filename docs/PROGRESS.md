@@ -27,3 +27,9 @@ Complete M0 repository publication and CI once GitHub sign-in is restored. Then 
 ## 2026-12-09 — Publication
 
 Public repository created and 31 files uploaded in PR #1. Initial head 245e201e895ba19833db7be5aae252038b57dffe. Local suite: 14 passed, 3 database tests skipped; awaiting GitHub PostgreSQL service execution. Fixed migration path before publishing.
+
+2026-12-09: PR #1 checks passed on head 0950da01cc362f556752b9770262cfeb7cabb87c. Run 48344951781 completed unit and PostgreSQL jobs successfully, including three real PostgreSQL integration tests. Earlier service quoting failure fixed. PR merge requested after successful checks.
+
+## 2026-12-11 — Models and backend
+
+PR #2 merged at 3659b694fc1bab293ed297fb83242cb4402c94e6 after successful unit/PostgreSQL Actions checks. Four models trained with MLflow; selected XGBoost test AP 0.255938 on 32,254 chronological holdout transactions. Backend API and audit workflow prepared with real-database tests. Five browser tests passed locally; website deployment remains pending.
