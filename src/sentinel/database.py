@@ -15,7 +15,8 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def migrate(connection):
     with connection.transaction():
-        connection.execute((ROOT / 'sql/001_ingestion.sql').read_text())
+        for migration in sorted((ROOT / 'sql').glob('[0-9]*.sql')):
+            connection.execute(migration.read_text())
 
 
 def ingest(connection, source: Path, batch_id: str, label_delay_days=7):

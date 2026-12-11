@@ -62,3 +62,43 @@ def test_changed_label_availability_conflicts(db, tmp_path):
     ingest(db, source, 'first')
     with pytest.raises(ValueError, match='conflicting source ID'):
         ingest(db, source, 'first', label_delay_days=1)
+
+
+def test_api_case_audit_and_version_conflict(db, tmp_path, monkeypatch):
+    from fastapi.testclient import TestClient
+    import src.sentinel.api as api
+    schema=db.execute('SELECT current_schema()').fetchone()[0]
+    def connection():
+        return psycopg.connect(os.environ['SENTINEL_TEST_DATABASE_URL'], options=f'-c search_path={schema}')
+    monkeypatch.setattr(api,'connect',connection)
+    source=tmp_path/'data.csv';write(source,('case-a',))
+    ingest(db,source,'api-case')
+    client=TestClient(api.app)
+    assert client.post('/cases/case-a').status_code==200
+    assert client.post('/cases/case-a').status_code==200
+    change=dict(expected_version=1,status='closed',decision='legitimate',reason='Reviewed evidence')
+    assert client.patch('/cases/case-a',json=change).json()['version']==2
+    assert client.patch('/cases/case-a',json=change).status_code==409
+    events=client.get('/cases/case-a/events').json()
+    assert len(events)==2
+    assert events[-1]['decision']=='legitimate'
+
+
+def test_api_import_replay_and_conflict(db, tmp_path, monkeypatch):
+    from fastapi.testclient import TestClient
+    import src.sentinel.api as api
+    schema = db.execute('SELECT current_schema()').fetchone()[0]
+    monkeypatch.setattr(api, 'connect', lambda: psycopg.connect(
+        os.environ['SENTINEL_TEST_DATABASE_URL'], options=f'-c search_path={schema}'))
+    source = tmp_path/'api.csv'
+    write(source)
+    records = list(csv.DictReader(source.open()))
+    client = TestClient(api.app)
+    payload = dict(batch_id='api-import', records=records)
+    first = client.post('/transactions', json=payload)
+    assert first.status_code == 200
+    assert first.json()['inserted_rows'] == 2
+    assert client.post('/transactions', json=payload).json()['replayed_rows'] == 2
+    records[0]['amount_minor'] = '900'
+    assert client.post('/transactions', json=dict(batch_id='conflict', records=records)).status_code == 409
+    assert db.execute('SELECT count(*),sum(amount_minor) FROM transactions').fetchone() == (2, 200)
