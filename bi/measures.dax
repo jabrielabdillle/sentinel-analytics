@@ -1,0 +1,6 @@
+Transactions = COUNTROWS(Transactions)
+Transaction Value SMU = DIVIDE(SUM(Transactions[amount_minor]), 100)
+Fraud Labels = SUM(Transactions[is_fraud])
+Fraud Label Rate = DIVIDE([Fraud Labels], [Transactions])
+Fraud Exposure SMU = DIVIDE(SUMX(FILTER(Transactions, Transactions[is_fraud] = 1), Transactions[amount_minor]), 100)
+Average Risk = AVERAGE(Transactions[score])
