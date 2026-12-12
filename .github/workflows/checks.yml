@@ -36,3 +36,6 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements.lock
       - run: python -m pytest tests/test_postgres.py -q
+      - run: python -m src.sentinel.generate
+      - run: python -m src.sentinel.validate
+      - run: PYTHONPATH=. python scripts/verify_full_import.py

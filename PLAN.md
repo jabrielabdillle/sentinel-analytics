@@ -1,6 +1,6 @@
 # Milestones and acceptance gates
 
-## M0 — Blueprint and reproducibility foundation (in progress)
+## M0 — Blueprint and reproducibility foundation
 Create public repository, context, contracts, architecture, data shortlist, test workflow, dependency feasibility checks. Verify data rights and a pinned source before completing M0. Publish context PR and merge after checks.
 
 ## M1 — Data engineering
@@ -22,3 +22,9 @@ React/TypeScript executive overview, investigations, transaction detail, model e
 Deploy free Pages demo and verify live flows. Produce screenshots, SQL/CSV star-schema exports, DAX and Power BI setup (PBIX only if actually supported and validated), Azure cost/deployment assessment, operations runbook, teaching exercises, interview questions, 6 evidence-backed resume bullets, LinkedIn draft, 30-second and 2-minute pitches. No unmeasured accomplishments.
 
 Every milestone ends with a commit, PR, required checks, and merge to main. Record links and SHAs in docs/PROGRESS.md. A blocked external action does not stop independent local work.
+
+## Current delivery status — 2026-12-12
+
+M0 and the core M1/M2 implementations are merged. M3 policy comparisons and M4 descriptive monitoring are implemented with measured local reports; full-size PostgreSQL replay is being added to CI. Core M4 API/audit tests passed real PostgreSQL. M5 dashboard merged after Python, PostgreSQL and six browser checks; Pages deployment is running. M6 interview/learning/BI guidance is prepared.
+
+Explicit scope limits: optional Airflow DAG and Docker runtime are not locally validated; no PBIX is claimed; Azure is an assessment only; no authenticated public backend or automatic drift alerts. Model artifacts are hash-versioned and tracked with MLflow, without an automated promotion service.

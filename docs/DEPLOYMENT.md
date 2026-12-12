@@ -9,3 +9,5 @@ PostgreSQL and FastAPI are local-only services. Browser investigation decisions 
 No Azure resources are provisioned. Azure Database for PostgreSQL and always-on compute cannot be assumed permanently free; an Azure deployment is deliberately deferred. Docker Compose is the portable local alternative. GitHub public-repository Actions and Pages are used without paid services.
 
 A future production deployment needs authentication, authorization, encrypted secrets, retention controls, operational monitoring and independent model validation. This project does not claim those guarantees.
+
+Verified 2026-12-12: main deployment run 48938047677 succeeded and the live dashboard loaded in Chrome. Setting capacity to zero produced zero reviews and zero modeled benefit.

@@ -13,3 +13,5 @@ Use Taste/Emil design instructions; actual skills restored under /private/tmp/se
 
 Local directory has no Git checkout; publish via GitHub Git object connector. Python .venv, Node /private/tmp/node-v22.14.0-darwin-arm64/bin. XGBoost on macOS needs sklearn/.dylibs in DYLD_LIBRARY_PATH.
 Complete remaining PLAN.md gates and documentation; do not label synthetic financial gains as observed savings. Never upload data/raw, artifacts, credentials or node_modules.
+
+2026-12-12: PR #3 merged (9d8ad4f5d2ba73fd4df6f6b03514e64bebdc01b9), PR #4 merged (4e4f51ab0c5fb738c34473ea00bc12cec19404ef). Pages run 48938047677 succeeded. Live URL https://jabrielabdillle.github.io/sentinel-analytics/ verified in Chrome; zero-capacity policy works. CI retraining produces slightly different scores than local macOS benchmark; each snapshot has its own report and parity tests. Local reports retain their original measured results. Preparing policy/monitoring/full-scale reconciliation and final learning documentation PR.

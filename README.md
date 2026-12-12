@@ -4,9 +4,13 @@ Which transactions should investigators review when capacity is limited and fals
 
 Sentinel Analytics is a production-inspired financial transaction monitoring project connecting reliable data pipelines, fraud models, investigation workflows, and transparent financial trade-offs. It is an educational portfolio project, not a banking service.
 
-**Status:** Local foundation implemented: adapted public simulator, strict CSV validation/quarantine, and financial policy engine. 14 tests pass locally. Public repository created; initial CI and publication in progress. No trained models, measured savings, public deployment, or production readiness are claimed yet.
+**Status:** Public research implementation: synthetic data pipeline, PostgreSQL ingestion, four trained models, local FastAPI investigation service, and tested React dashboard. Website publication uses GitHub Pages. This is not a production banking system.
 
-## Planned experience
+[Public dashboard](https://jabrielabdillle.github.io/sentinel-analytics/) · [Model card](docs/MODEL_CARD.md) · [Policy results](docs/POLICY_MONITORING.md) · [Run locally](docs/OPERATIONS.md) · [Interview guide](docs/INTERVIEW.md)
+
+Measured local benchmark: 170,683 validated records; 32,254 test transactions; validation-selected XGBoost test AP 0.255938. Four classifiers/anomaly models are compared. Financial benefits are explicitly simulated in SMU.
+
+## Research experience
 
 - Inspect transaction histories and model risk scores.
 - Compare fraud detection models on a chronological holdout.
@@ -30,7 +34,7 @@ flowchart LR
   Export --> BI[Power BI datasets]
 ```
 
-The full backend will run locally with Docker Compose. The public demo will use a versioned snapshot and explicitly labeled browser replay. No paid infrastructure is authorized. GitHub Pages cannot run PostgreSQL or FastAPI.
+The backend is configured for local Docker Compose; Docker runtime is not available in the development environment. The public demo uses a generated snapshot and session-only investigation state. No paid infrastructure is used. GitHub Pages cannot run PostgreSQL or FastAPI.
 
 ## Context
 

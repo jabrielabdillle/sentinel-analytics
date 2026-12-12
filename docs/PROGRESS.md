@@ -33,3 +33,9 @@ Public repository created and 31 files uploaded in PR #1. Initial head 245e201e8
 ## 2026-12-11 — Models and backend
 
 PR #2 merged at 3659b694fc1bab293ed297fb83242cb4402c94e6 after successful unit/PostgreSQL Actions checks. Four models trained with MLflow; selected XGBoost test AP 0.255938 on 32,254 chronological holdout transactions. Backend API and audit workflow prepared with real-database tests. Five browser tests passed locally; website deployment remains pending.
+
+## 2026-12-12 — Live publication
+
+PR #3 merged after real PostgreSQL API checks. PR #4 merged after unit, PostgreSQL and six browser checks. Main Pages run 48938047677 succeeded; live dashboard and zero-capacity control verified in Chrome. Desktop/mobile screenshots are in local artifacts. Public site: https://jabrielabdillle.github.io/sentinel-analytics/.
+
+The CI-trained snapshot differs slightly from the local macOS benchmark (e.g. 380 vs 379 default review candidates). Each run exports matching scores/report; Python/browser parity is checked on that run. Reported local policy results are not claimed to be identical to every retraining.
