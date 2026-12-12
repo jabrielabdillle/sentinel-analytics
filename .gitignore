@@ -12,3 +12,6 @@ dist/
 playwright-report/
 test-results/
 .DS_Store
+
+.taste-skill/
+web/public/data/
